@@ -1,0 +1,27 @@
+[project]
+name = "myapp"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "amankadam-coditas",email = "aman.kadam@coditas.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "celery[redis] (>=5.5.3,<6.0.0)",
+    "fastapi (>=0.118.0,<0.119.0)",
+    "uvicorn (>=0.37.0,<0.38.0)",
+    "pydantic (>=2.12.0,<3.0.0)",
+    "pydantic-settings (>=2.11.0,<3.0.0)",
+    "poethepoet (>=0.37.0,<0.38.0)"
+]
+
+[tool.poetry]
+packages = [{include = "myapp", from = "src"}]
+
+[tool.poe.tasks]
+server = "uvicorn src.myapp.main:app --reload"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
